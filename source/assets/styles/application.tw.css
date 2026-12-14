@@ -1,4 +1,5 @@
-@import "tailwindcss";
+@import "tailwindcss" source(none);
+@source "../../{components,icons,layouts,pages}/**/*.astro";
 @import "./theme.tw.css";
 @import "./utilities.tw.css";
 @import "./reset.tw.css";
