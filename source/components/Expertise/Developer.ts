@@ -1,4 +1,4 @@
-import { z } from 'astro:content';
+import { z } from 'astro/zod';
 
 export interface Developer {
   profiles: string[];
@@ -7,7 +7,7 @@ export interface Developer {
 
 export const zs = z.object({
   profiles: z.array(z.string()),
-  skills: z.record(z.array(z.string())),
+  skills: z.record(z.string(), z.array(z.string())),
 });
 
 export type zt = z.infer<typeof zs>;

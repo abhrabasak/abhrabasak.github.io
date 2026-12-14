@@ -5,7 +5,11 @@ import cAreas from "./cert-areas.yml";
 import Icons8 from "@icons/icons8/Icons8.astro";
 
 const cs = await dataMap<Provider>("certifications");
-const csArea = csByArea(cs, cAreas);
+// Collection iteration order is not guaranteed; order areas as authored in cert-areas.yml.
+const byArea = csByArea(cs, cAreas);
+const csArea = Object.fromEntries(
+  Object.keys(cAreas).filter((a) => a in byArea).map((a) => [a, byArea[a]])
+);
 ---
 
 <section class="certifications">

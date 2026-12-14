@@ -1,4 +1,4 @@
-import { z } from 'astro:content';
+import { z } from 'astro/zod';
 
 export interface Experience {
   company: string;
@@ -13,7 +13,7 @@ export interface Experience {
 
 export const zs = z.object({
   company: z.string(),
-  link: z.string().url(),
+  link: z.url(),
   position: z.string(),
   project: z.string(),
   date: z.string(),

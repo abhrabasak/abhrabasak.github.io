@@ -24,5 +24,8 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
+# agent planning workspace (per-feature specs & tickets)
+.plan/
+
 # macOS-specific files
 .DS_Store
